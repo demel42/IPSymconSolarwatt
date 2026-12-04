@@ -1,0 +1,32 @@
+# Versions-Historie
+
+- 1.6 @ 04.12.2026 16:51
+  - Fix: bei mehreren Geräten desselben Typs konnten Werte eines anderen Geräts übernommen werden
+  - Fix: Abfrage-Timer nach Neustart von IP-Symcon nur bei aktiver Instanz starten
+  - Fix: README korrigiert (Mindestversion, keine öffentlichen Funktionen, Variablenprofile)
+  - Änderung: README – Installations-URL auf den Repository-Namen angeglichen
+  - Änderung: ungenutzte Eigenschaft „Energiemanager-Passwort“ entfernt
+  - Änderung: Versions-Historie aus dem README in CHANGELOG.md verschoben
+  - interne Änderungen
+  - update submodule CommonStubs
+    - MaskSecrets(), Raw-Debug pro Instanz
+    - OAuth-state-Funktionen, UnregisterOAuth(), Fix UnregisterHook()
+    - Submodul .style entfernt
+- 1.5 @ 11.05.2026 15:02
+  - Fix: Änderung von deprecated php code
+  - update submodule CommonStubs
+- 1.4 @ 29.03.2026 15:04
+  - Fix: Anpassung für IPS 9
+  - interne Änderung
+  - update submodule CommonStubs
+- 1.3 @ 03.09.2025 17:05
+  - Fix: Angabe zum "vendor" fehlte
+- 1.2 @ 02.01.2025 14:28
+  - Neu: berechnete Werte
+  - interne Änderung
+  - update submodule CommonStubs
+- 1.1 @ 06.02.2024 09:46
+  - Verbesserung: Angleichung interner Bibliotheken anlässlich IPS 7
+  - update submodule CommonStubs
+- 1.0 @ 28.12.2023 14:24
+  - Initiale Version

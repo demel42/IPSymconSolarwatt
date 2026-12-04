@@ -29,7 +29,6 @@ class SolarwattEnergymanager extends IPSModule
         $this->RegisterPropertyBoolean('module_disable', false);
 
         $this->RegisterPropertyString('host', '');
-        $this->RegisterPropertyString('password', '');
 
         $this->RegisterPropertyString('use_fields', json_encode([]));
 
@@ -50,7 +49,9 @@ class SolarwattEnergymanager extends IPSModule
         parent::MessageSink($timestamp, $senderID, $message, $data);
 
         if ($message == IPS_KERNELMESSAGE && $data[0] == KR_READY) {
-            $this->SetUpdateInterval();
+            if ($this->GetStatus() == IS_ACTIVE) {
+                $this->SetUpdateInterval();
+            }
         }
     }
 
@@ -104,7 +105,7 @@ class SolarwattEnergymanager extends IPSModule
         }
 
         $vpos = 1;
-        $use_fields = json_decode($this->ReadPropertyString('use_fields'), true);
+        $use_fields = $this->GetUseFields();
         $classes = $this->GetClasses();
         $mapping = $this->GetMapping();
         foreach ($classes as $class) {
@@ -173,12 +174,6 @@ class SolarwattEnergymanager extends IPSModule
         ];
 
         $formElements[] = [
-            'type'    => 'PasswordTextBox',
-            'name'    => 'password',
-            'caption' => 'Energymanager password',
-        ];
-
-        $formElements[] = [
             'type'    => 'NumberSpinner',
             'name'    => 'update_interval',
             'suffix'  => 'Seconds',
@@ -187,7 +182,7 @@ class SolarwattEnergymanager extends IPSModule
         ];
 
         $values = [];
-        $use_fields = json_decode($this->ReadPropertyString('use_fields'), true);
+        $use_fields = $this->GetUseFields();
         $classes = $this->GetClasses();
         $mapping = $this->GetMapping();
         foreach ($classes as $class) {
@@ -329,6 +324,15 @@ class SolarwattEnergymanager extends IPSModule
         return $formActions;
     }
 
+    private function GetUseFields()
+    {
+        $use_fields = @json_decode($this->ReadPropertyString('use_fields'), true);
+        if (is_array($use_fields) == false) {
+            $use_fields = [];
+        }
+        return $use_fields;
+    }
+
     private function SetUpdateInterval(?int $sec = null)
     {
         if (is_null($sec)) {
@@ -388,11 +392,9 @@ class SolarwattEnergymanager extends IPSModule
         $this->SendDebug(__FUNCTION__, '    cdata=' . $cdata, 0);
 
         $statuscode = 0;
-
-        $statuscode = 0;
         $err = '';
         $result = '';
-        if ($cerrno) {
+        if ($cerrno != 0) {
             $statuscode = self::$IS_SERVERERROR;
             $err = 'got curl-errno ' . $cerrno . ' (' . $cerror . ')';
         } elseif ($httpcode != 200) {
@@ -407,14 +409,14 @@ class SolarwattEnergymanager extends IPSModule
                 $err = 'got http-code ' . $httpcode . ' (' . $this->HttpCode2Text($httpcode) . ')';
             }
         } else {
-            $result = @json_decode($cdata, true);
-            if ($result == '') {
+            $result = @json_decode((string) $cdata, true);
+            if ($result == false) {
                 $statuscode = self::$IS_INVALIDDATA;
                 $err = 'malformed response';
             }
         }
 
-        if ($statuscode) {
+        if ($statuscode != 0) {
             $this->SendDebug(__FUNCTION__, ' => statuscode=' . $statuscode . ', err=' . $err, 0);
         }
 
@@ -435,7 +437,7 @@ class SolarwattEnergymanager extends IPSModule
         if ($statuscode == 0) {
             $use_idents = [];
 
-            $use_fields = json_decode($this->ReadPropertyString('use_fields'), true);
+            $use_fields = $this->GetUseFields();
             $classes = $this->GetClasses();
             $mapping = $this->GetMapping();
             foreach ($classes as $class) {
@@ -463,48 +465,39 @@ class SolarwattEnergymanager extends IPSModule
             if (isset($data['result']['items']) && is_array($data['result']['items'])) {
                 $items = $data['result']['items'];
                 foreach ($items as $item) {
-                    $tagValues = $item['tagValues'];
-                    if (isset($tagValues['IdName'])) {
-                        $name = $tagValues['IdName']['value'];
-                    } else {
-                        $name = '';
-                    }
+                    $tagValues = (array) ($item['tagValues'] ?? []);
+                    $name = $tagValues['IdName']['value'] ?? '';
                     $vars = [];
                     foreach ($tagValues as $tagValue) {
-                        if ($tagValue['tagName'] == 'IdName') {
+                        $tagName = $tagValue['tagName'] ?? '';
+                        if ($tagName == '' || $tagName == 'IdName') {
                             continue;
                         }
-                        $vars[$tagValue['tagName']] = $tagValue['value'];
+                        $vars[$tagName] = $tagValue['value'] ?? null;
                     }
                     ksort($vars);
-                    $guid = $item['guid'];
-                    $models = $item['deviceModel'];
-                    if (is_array($item['deviceModel']) && count($item['deviceModel'])) {
-                        $class = $item['deviceModel'][count($item['deviceModel']) - 1]['deviceClass'];
+                    $guid = $item['guid'] ?? '';
+                    $deviceModel = (array) ($item['deviceModel'] ?? []);
+                    if (count($deviceModel) > 0) {
+                        $class = (string) ($deviceModel[count($deviceModel) - 1]['deviceClass'] ?? '');
                     } else {
                         $class = '';
                     }
-                    $r = preg_split('/\./', $class);
-                    $type = count($r) ? $r[count($r) - 1] : '';
+                    $r = explode('.', $class);
+                    $type = $r[count($r) - 1];
 
-                    $devices = [];
-                    foreach ($components as $c) {
-                        if ($c['class'] == $class) {
-                            $devices = $component['devices'];
-                            break;
-                        }
+                    if (isset($components[$type]) == false) {
+                        $components[$type] = [
+                            'type'    => $type,
+                            'class'   => $class,
+                            'devices' => [],
+                        ];
                     }
-                    $devices[] = [
+                    $components[$type]['devices'][] = [
                         'name'   => $name,
                         'guid'   => $guid,
                         'vars'   => $vars,
                     ];
-                    $component = [
-                        'type'    => $type,
-                        'class'   => $class,
-                        'devices' => $devices,
-                    ];
-                    $components[$type] = $component;
                 }
             }
             ksort($components);

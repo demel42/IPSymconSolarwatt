@@ -1,4 +1,4 @@
-[![IPS-Version](https://img.shields.io/badge/Symcon_Version-6.0+-red.svg)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/)
+[![IPS-Version](https://img.shields.io/badge/Symcon_Version-6.5+-red.svg)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/)
 ![Code](https://img.shields.io/badge/Code-PHP-blue.svg)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
@@ -20,20 +20,18 @@ Auslesen der Daten eines Solarwatt Energiemanager - diese werden auch im _Solarw
 
 ## 2. Voraussetzungen
 
-- IP-Symcon ab Version 6.0
+- IP-Symcon ab Version 6.5
 
 ## 3. Installation
 
 ### a. Installation des Moduls
 
 Im [Module Store](https://www.symcon.de/service/dokumentation/komponenten/verwaltungskonsole/module-store/) ist das Modul unter dem Suchbegriff *Solarwatt Energiemanager* zu finden.<br>
-Alternativ kann das Modul über [Module Control](https://www.symcon.de/service/dokumentation/modulreferenz/module-control/) unter Angabe der URL `https://github.com/demel42/Solarwatt.git` installiert werden.
+Alternativ kann das Modul über [Module Control](https://www.symcon.de/service/dokumentation/modulreferenz/module-control/) unter Angabe der URL `https://github.com/demel42/IPSymconSolarwatt.git` installiert werden.
 
 ### b. Einrichtung in IPS
 
 Instanz *Solarwatt Energiemanager* anlegen und parametrieren.
-
-Das Passwort ist nur für die (noch nicht implementierte) Funktion des Energiemanager-Reboots erforderlich.
 
 Die Variablen für *Leistung* sollten sinnvollerweise auf Logging gestellt werden, die für *Energie* sind dann als *Zählervariablen* nutzbar.
 
@@ -44,8 +42,7 @@ Der Abruf erfolgt rein lokal.
 
 ## 4. Funktionsreferenz
 
-`Solarwatt_UpdateStatus(int $InstanzID)`<br>
-Abruf aller Daten vom Energiemanager
+Es gibt keine öffentlichen Funktionen. Der Abruf aller Daten vom Energiemanager kann per `IPS_RequestAction(<InstanzID>, 'UpdateStatus', '')` ausgelöst werden.
 
 ## 5. Konfiguration
 
@@ -58,7 +55,6 @@ Abruf aller Daten vom Energiemanager
 | Instanz deaktivieren      | boolean  | false        | Instanz temporär deaktivieren |
 |                           |          |              | |
 | Host                      | string   |              | Hostname / IP-Adresse des Energiemanagers im lokalen Netz |
-| Password                  | string   |              | Passwort des Energiemanagers, steht auf der Oberseite des Moduls |
 |                           |          |              | |
 | zusätzliche Variablen     | list     |              | Liste von optionalen Variablen |
 
@@ -86,6 +82,7 @@ Solarwatt.W,
 Solarwatt.Wh
 
 * String<br>
+Solarwatt.BatteryConverterMode,
 Solarwatt.PowermeterDirection
 
 ## 6. Anhang
@@ -100,26 +97,4 @@ Solarwatt.PowermeterDirection
 
 ## 7. Versions-Historie
 
-- 1.5 @ 11.05.2026 15:02
-  - Fix: Änderung von deprecated php code
-  - update submodule CommonStubs
-
-- 1.4 @ 29.03.2026 15:04
-  - Fix: Anpassung für IPS 9
-  - interne Änderung
-  - update submodule CommonStubs
-
-- 1.3 @ 03.09.2025 17:05
-  - Fix: Angabe zum "vendor" fehlte
-
-- 1.2 @ 02.01.2025 14:28
-  - Neu: berechnete Werte
-  - interne Änderung
-  - update submodule CommonStubs
-
-- 1.1 @ 06.02.2024 09:46
-  - Verbesserung: Angleichung interner Bibliotheken anlässlich IPS 7
-  - update submodule CommonStubs
-
-- 1.0 @ 28.12.2023 14:24
-  - Initiale Version
+Siehe [CHANGELOG.md](CHANGELOG.md).
