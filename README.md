@@ -36,7 +36,7 @@ Instanz *Solarwatt Energiemanager* anlegen und parametrieren.
 Die Variablen für *Leistung* sollten sinnvollerweise auf Logging gestellt werden, die für *Energie* sind dann als *Zählervariablen* nutzbar.
 
 Der Umfang der Variablen hängt von der verwendeten Hardware bzw eingebundenen Geräten ab, ich habe eine Konfiguration von PV-Modulen (_PVPlant_) mit Speicher (_BatteryFlex + _BatteryFlex ACS__); dazu gehört auch immer der _S0Counter_ (der die netzseitige Energiemessung durchführt). Der _Energiemanager_ führt die Daten zusammen (auch die wesentlichen Daten des Wechselrichters) und legt die unter dem Begriff _Location_ (aka _Standort_) ab.
-Die Menge an Variablen ist teilweise nicht so einfach zuzuordnen und in der Nomenklatur auch nicht immer eindeutig - die wichtisgten Variablen ­ die auch im Portal verwendet werden - sind eigens im Variablennamen gekennzeichnet.
+Die Menge an Variablen ist teilweise nicht so einfach zuzuordnen und in der Nomenklatur auch nicht immer eindeutig - die wichtigsten Variablen - die auch im Portal verwendet werden - sind eigens im Variablennamen gekennzeichnet.
 
 Der Abruf erfolgt rein lokal.
 

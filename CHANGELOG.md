@@ -1,5 +1,10 @@
 # Versions-Historie
 
+- 1.6.1 @ 07.12.2026 12:33
+  - Fix: Schreibfehler in der Dokumentation
+  - interne Änderungen
+    - GitHub-Action (Style-Check) entfernt
+
 - 1.6 @ 04.12.2026 16:51
   - Fix: bei mehreren Geräten desselben Typs konnten Werte eines anderen Geräts übernommen werden
   - Fix: Abfrage-Timer nach Neustart von IP-Symcon nur bei aktiver Instanz starten
