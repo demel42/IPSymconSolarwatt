@@ -57,16 +57,25 @@ Es gibt keine öffentlichen Funktionen. Der Abruf aller Daten vom Energiemanager
 | Host                      | string   |              | Hostname / IP-Adresse des Energiemanagers im lokalen Netz |
 |                           |          |              | |
 | zusätzliche Variablen     | list     |              | Liste von optionalen Variablen |
+|                           |          |              | |
+| Darstellungen statt Variablenprofilen verwenden | boolean | _[1]_ | ab Symcon 9.0 _[1]_ |
+
+_[1]_: Darstellungen statt Variablenprofilen<br>
+Variablen erhalten statt der Variablenprofile eine Darstellung (_Wertanzeige_), ebenso die Variablen mit Standardprofilen (`~UnixTimestamp` als _Datum/Uhrzeit_).
+Leistung und Energie werden dabei abgestuft angezeigt (W, kW, MW, GW bzw. Wh, kWh, MWh, GWh; negative Werte in roter Schrift), unabhängig davon, in welcher Einheit der Energiemanager den Wert liefert.
+Bei Darstellungen legt das Modul keine Variablenprofile an; vorhandene bleiben erhalten und lassen sich im Experten-Bereich mit „Nicht mehr benutzte Variablenprofile löschen“ entfernen (nur Profile, die keine Variable mehr verwendet; Verwendung z. B. in Skripten wird nicht geprüft).
+Voreinstellung: bei einer neu angelegten Instanz Darstellungen, bei bestehenden Instanzen weiterhin Variablenprofile. Eine eigene Darstellung bzw. ein eigenes Profil an einer Variable hat Vorrang.
 
 #### Aktionen
 
 | Bezeichnung                | Beschreibung |
 | :------------------------- | :----------- |
 | Status aktualisieren       |              |
+| Experten-Bereich           | Variablenprofile erneut einrichten bzw. nicht mehr benutzte löschen, Modul-Informationen, Ressourcenverbrauch |
 
 ### Variablenprofile
 
-Es werden folgende Variablenprofile angelegt:
+Es werden folgende Variablenprofile angelegt (nur ohne Darstellungen, s. _[1]_):
 * Integer<br>
 Solarwatt.Duration
 

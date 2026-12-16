@@ -1,5 +1,15 @@
 # Versions-Historie
 
+- 1.7 @ 16.12.2026 11:55
+  - Neu: optional Darstellungen statt Variablenprofilen (ab Symcon 9.0; Voreinstellung bei neuen Instanzen); bei Darstellungen werden keine Variablenprofile mehr angelegt, nicht mehr benutzte lassen sich im Experten-Bereich löschen; Leistung und Energie werden dabei abgestuft angezeigt (W/kW/MW, Wh/kWh/MWh)
+  - Änderung: Konfigurationsformular: Modul-Informationen und Ressourcenverbrauch im Experten-Bereich, Version in der Kopfzeile
+  - Änderung: Variablenprofile werden erst beim Übernehmen der Konfiguration angelegt
+  - update submodule CommonStubs
+    - Darstellungen statt Variablenprofilen
+    - Formular: Modul-Informationen als Dialog und auch im Debug
+    - Darstellungen: negative Werte in roter Schrift
+    - Darstellungen: Wertanzeige mit Abstufung der Einheit (ScaledValuePresentation)
+
 - 1.6.1 @ 07.12.2026 12:33
   - Fix: Schreibfehler in der Dokumentation
   - interne Änderungen

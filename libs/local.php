@@ -44,36 +44,222 @@ trait SolarwattLocalLib
         return $class;
     }
 
+    private function ModuleVarProfile(string $ident)
+    {
+        switch ($ident) {
+            case 'Solarwatt.Duration':
+                $def = [
+                    'varType'      => VARIABLETYPE_INTEGER,
+                    'suffix'       => ' s',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => 'Clock',
+                    'associations' => [],
+                ];
+                break;
+            case 'Solarwatt.MB':
+                $def = [
+                    'varType'      => VARIABLETYPE_FLOAT,
+                    'suffix'       => ' MB',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => [],
+                ];
+                break;
+            case 'Solarwatt.GB':
+                $def = [
+                    'varType'      => VARIABLETYPE_FLOAT,
+                    'suffix'       => ' GB',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => [],
+                ];
+                break;
+            case 'Solarwatt.Load':
+                $def = [
+                    'varType'      => VARIABLETYPE_FLOAT,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 2,
+                    'icon'         => '',
+                    'associations' => [],
+                ];
+                break;
+            case 'Solarwatt.Percent':
+                $def = [
+                    'varType'      => VARIABLETYPE_FLOAT,
+                    'suffix'       => ' %',
+                    'min'          => 0,
+                    'max'          => 100,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => [],
+                ];
+                break;
+            case 'Solarwatt.Temperature':
+                $def = [
+                    'varType'      => VARIABLETYPE_FLOAT,
+                    'suffix'       => ' °C',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => [],
+                ];
+                break;
+            case 'Solarwatt.Wh':
+                $def = [
+                    'varType'      => VARIABLETYPE_FLOAT,
+                    'suffix'       => ' Wh',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => [],
+                ];
+                break;
+            case 'Solarwatt.kWh':
+                $def = [
+                    'varType'      => VARIABLETYPE_FLOAT,
+                    'suffix'       => ' kWh',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 1,
+                    'icon'         => '',
+                    'associations' => [],
+                ];
+                break;
+            case 'Solarwatt.W':
+                $def = [
+                    'varType'      => VARIABLETYPE_FLOAT,
+                    'suffix'       => ' W',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => [],
+                ];
+                break;
+            case 'Solarwatt.kW':
+                $def = [
+                    'varType'      => VARIABLETYPE_FLOAT,
+                    'suffix'       => ' kW',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 1,
+                    'icon'         => '',
+                    'associations' => [],
+                ];
+                break;
+            case 'Solarwatt.PowermeterDirection':
+                $associations = [
+                    ['Wert' => 'IN', 'Name' => $this->Translate('Purchase'), 'Farbe' => -1],
+                    ['Wert' => 'OUT', 'Name' => $this->Translate('Feed-in'), 'Farbe' => -1],
+                    ['Wert' => 'BIDIRECTIONAL', 'Name' => $this->Translate('In both directions'), 'Farbe' => -1],
+                ];
+                $def = [
+                    'varType'      => VARIABLETYPE_STRING,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => $associations,
+                ];
+                break;
+            case 'Solarwatt.BatteryConverterMode':
+                $associations = [
+                    ['Wert' => 'OFF', 'Name' => $this->Translate('Off'), 'Farbe' => -1],
+                    ['Wert' => 'CHARGING', 'Name' => $this->Translate('Charging'), 'Farbe' => -1],
+                    ['Wert' => 'DISCHARGING', 'Name' => $this->Translate('Discharging'), 'Farbe' => -1],
+                ];
+                $def = [
+                    'varType'      => VARIABLETYPE_STRING,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => $associations,
+                ];
+                break;
+            default:
+                $def = false;
+                break;
+        }
+        return $def;
+    }
+
+    private function ModuleVarProfileNames()
+    {
+        return [
+            'Solarwatt.Duration',
+            'Solarwatt.MB',
+            'Solarwatt.GB',
+            'Solarwatt.Load',
+            'Solarwatt.Percent',
+            'Solarwatt.Temperature',
+            'Solarwatt.Wh',
+            'Solarwatt.kWh',
+            'Solarwatt.W',
+            'Solarwatt.kW',
+            'Solarwatt.PowermeterDirection',
+            'Solarwatt.BatteryConverterMode',
+        ];
+    }
+
     private function InstallVarProfiles(bool $reInstall = false)
     {
         if ($reInstall) {
             $this->SendDebug(__FUNCTION__, 'reInstall=' . $this->bool2str($reInstall), 0);
         }
 
-        $this->CreateVarProfile('Solarwatt.Duration', VARIABLETYPE_INTEGER, ' s', 0, 0, 0, 0, 'Clock', [], $reInstall);
+        $idents = $this->ModuleVarProfileNames();
+        foreach ($idents as $ident) {
+            $def = $this->ModuleVarProfile($ident);
+            $this->CreateVarProfile($ident, $def['varType'], $def['suffix'], $def['min'], $def['max'], $def['stepSize'], $def['digits'], $def['icon'], $def['associations'], $reInstall);
+        }
+    }
 
-        $this->CreateVarProfile('Solarwatt.MB', VARIABLETYPE_FLOAT, ' MB', 0, 0, 0, 0, '', [], $reInstall);
-        $this->CreateVarProfile('Solarwatt.GB', VARIABLETYPE_FLOAT, ' GB', 0, 0, 0, 0, '', [], $reInstall);
-        $this->CreateVarProfile('Solarwatt.Load', VARIABLETYPE_FLOAT, '', 0, 0, 0, 2, '', [], $reInstall);
-        $this->CreateVarProfile('Solarwatt.Percent', VARIABLETYPE_FLOAT, ' %', 0, 100, 0, 0, '', [], $reInstall);
-        $this->CreateVarProfile('Solarwatt.Temperature', VARIABLETYPE_FLOAT, ' °C', 0, 0, 0, 0, '', [], $reInstall);
-        $this->CreateVarProfile('Solarwatt.Wh', VARIABLETYPE_FLOAT, ' Wh', 0, 0, 0, 0, '', [], $reInstall);
-        $this->CreateVarProfile('Solarwatt.kWh', VARIABLETYPE_FLOAT, ' kWh', 0, 0, 0, 1, '', [], $reInstall);
-        $this->CreateVarProfile('Solarwatt.W', VARIABLETYPE_FLOAT, ' W', 0, 0, 0, 0, '', [], $reInstall);
-        $this->CreateVarProfile('Solarwatt.kW', VARIABLETYPE_FLOAT, ' kW', 0, 0, 0, 1, '', [], $reInstall);
+    // Darstellung statt Variablenprofil (aufgerufen von CommonMaintainVariable(), nur wenn Darstellungen gewählt sind)
+    private function ModuleMaintainVariable(string $ident, string $profile, bool $withAction)
+    {
+        // Leistung und Energie abgestuft (W/kW/MW/GW bzw. Wh/kWh/MWh/GWh), unabhängig von der Einheit der Variable
+        switch ($profile) {
+            case 'Solarwatt.W':
+                return $this->ScaledValuePresentation('W', 0);
+            case 'Solarwatt.kW':
+                return $this->ScaledValuePresentation('W', 1);
+            case 'Solarwatt.Wh':
+                return $this->ScaledValuePresentation('Wh', 0);
+            case 'Solarwatt.kWh':
+                return $this->ScaledValuePresentation('Wh', 1);
+            default:
+                break;
+        }
 
-        $associations = [
-            ['Wert' => 'IN', 'Name' => $this->Translate('Purchase'), 'Farbe' => -1],
-            ['Wert' => 'OUT', 'Name' => $this->Translate('Feed-in'), 'Farbe' => -1],
-            ['Wert' => 'BIDIRECTIONAL', 'Name' => $this->Translate('In both directions'), 'Farbe' => -1],
-        ];
-        $this->CreateVarProfile('Solarwatt.PowermeterDirection', VARIABLETYPE_STRING, '', 0, 0, 0, 0, '', $associations, $reInstall);
-
-        $associations = [
-            ['Wert' => 'OFF', 'Name' => $this->Translate('Off'), 'Farbe' => -1],
-            ['Wert' => 'CHARGING', 'Name' => $this->Translate('Charging'), 'Farbe' => -1],
-            ['Wert' => 'DISCHARGING', 'Name' => $this->Translate('Discharging'), 'Farbe' => -1],
-        ];
-        $this->CreateVarProfile('Solarwatt.BatteryConverterMode', VARIABLETYPE_STRING, '', 0, 0, 0, 0, '', $associations, $reInstall);
+        $def = $this->ModuleVarProfile($profile);
+        if ($def == false) {
+            return null;
+        }
+        return $this->VarProfile2Presentation($def, $withAction);
     }
 }
