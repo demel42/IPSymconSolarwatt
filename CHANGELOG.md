@@ -1,9 +1,14 @@
 # Versions-Historie
 
-- 1.7.1 @ 16.12.2026 16:41
+- 1.7.1 @ 18.12.2026 15:00
   - Fix: mit Darstellungen Warnung „unknown value … for variable …“ bei jedem Text-Wert (z. B. Betriebsart der Batterie)
+  - Änderung: Voreinstellung „Darstellungen statt Variablenprofilen“ jetzt über `Migrate()`: bestehende Instanzen behalten beim Update verlässlich die Variablenprofile, neue Instanzen erhalten Darstellungen
   - update submodule CommonStubs
     - Prüfung von Werten gegen die Profil-Definition auch ohne angelegtes Variablenprofil
+    - Darstellungen: Hilfsfunktion für eine Dauer mit Abstufung der Zeiteinheit
+    - Darstellungen: bei Einheit dBm keine rote Schrift für negative Werte
+    - Darstellungen: Hilfsfunktion für eine Datenrate mit Abstufung der Einheit
+    - bestehende Instanzen behalten beim Update die Variablenprofile (über `Migrate()`)
 
 - 1.7 @ 16.12.2026 11:55
   - Neu: optional Darstellungen statt Variablenprofilen (ab Symcon 9.0; Voreinstellung bei neuen Instanzen); bei Darstellungen werden keine Variablenprofile mehr angelegt, nicht mehr benutzte lassen sich im Experten-Bereich löschen; Leistung und Energie werden dabei abgestuft angezeigt (W/kW/MW, Wh/kWh/MWh)
