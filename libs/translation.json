@@ -1,12 +1,12 @@
 {
 	"translations": {
 		"de": {
-			"__variableprofile__": "Solarwatt.PowermeterDirection",
+			"__variableprofile: Solarwatt.PowermeterDirection__": "",
 			"Purchase": "Bezug",
 			"Feed-in": "Einspeisung",
 			"In both directions": "In beide Richtungen",
 
-			"__variableprofile__": "Solarwatt.BatteryConverterMode",
+			"__variableprofile: Solarwatt.BatteryConverterMode__": "",
 			"Off": "Aus",
 			"Charging": "Laden",
 			"Discharging": "Entladen",

@@ -73,7 +73,8 @@ Voreinstellung: bei einer neu angelegten Instanz Darstellungen, bei bestehenden 
 | Bezeichnung                | Beschreibung |
 | :------------------------- | :----------- |
 | Status aktualisieren       |              |
-| Experten-Bereich           | Variablenprofile erneut einrichten bzw. nicht mehr benutzte löschen, Modul-Informationen, Ressourcenverbrauch |
+| Experten-Bereich           | Variablenprofile erneut einrichten bzw. nicht mehr benutzte löschen |
+| Modul-Informationen, Ressourcenverbrauch | Panel _Protokollierung und Debug_ |
 
 ### Variablenprofile
 
