@@ -1,5 +1,12 @@
 # Versions-Historie
 
+- 2.0.2 @ 01.01.2027 13:36
+  - update submodule CommonStubs
+    - Konstanten `OBJECTID_INVALID`/`OBJECTID_MIN`/`OBJECTID_MAX`, Stand der Umstellung in `Migrate()`
+    - Übersetzung: Schaltfläche „Update abschließen“
+    - nur noch IPSModuleStrict
+    - Fix: Maskierung in Debug-Ausgaben
+
 - 2.0.1 @ 26.12.2026 16:28
   - Änderung: Schaltflächen _Modul-Informationen_ und _Ressourcenverbrauch_ im Panel „Protokollierung und Debug“ (neu) statt im Experten-Bereich
   - Änderung: Liste der verfügbaren Variablen 5 bis 20 Zeilen hoch
